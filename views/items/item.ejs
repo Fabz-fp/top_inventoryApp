@@ -23,6 +23,8 @@
       <div class="product-info">
         <h1><%= item.name %></h1>
 
+        <a href="/items/<%= item.id %>/edit">Edit Product</a>
+
         <p><strong>Brand:</strong> <%= item.brand || "Not specified" %></p>
         <p><strong>Model:</strong> <%= item.model || "Not specified" %></p>
         <p><strong>SKU:</strong> <%= item.sku %></p>

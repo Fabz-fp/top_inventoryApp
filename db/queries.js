@@ -105,6 +105,53 @@ async function createItem(
   return rows[0];
 }
 
+async function updateItem(
+  id,
+  name,
+  description,
+  brand,
+  model,
+  sku,
+  price,
+  stockQuantity,
+  imageUrl,
+  specifications,
+  categoryId
+) {
+  const { rows } = await pool.query(
+    `UPDATE items
+    SET
+      name = $1,
+      description = $2,
+      brand = $3,
+      model = $4,
+      sku = $5,
+      price = $6,
+      stock_quantity = $7,
+      image_url = $8,
+      specifications = $9,
+      category_id = $10,
+      updated_at = CURRENT_TIMESTAMP
+    WHERE id = $11
+    RETURNING *`,
+    [
+      name,
+      description || null,
+      brand || null,
+      model || null,
+      sku,
+      price,
+      stockQuantity,
+      imageUrl || null,
+      specifications || null,
+      categoryId,
+      id,
+    ]
+  );
+
+  return rows[0];
+}
+
 async function getItemById(id) {
   const { rows } = await pool.query(
     `SELECT items.*, categories.name AS category_name
@@ -125,5 +172,6 @@ module.exports = {
   deleteCategory,
   getItemsByCategory,
   createItem,
+  updateItem,
   getItemById,
 };
