@@ -16,6 +16,39 @@
       <p>Explore instruments and equipment to bring your music to life.</p>
     </section>
 
+    <% if (hasSearched) { %>
+      <section class="search-results">
+        <h2>Search Results for "<%= searchTerm %>"</h2>
+
+        <% if (items.length === 0) { %>
+          <p>No products found. Try a different search term.</p>
+        <% } else { %>
+          <div class="item-grid">
+            <% items.forEach((item) => { %>
+              <article class="item-card">
+                <% if (item.image_url) { %>
+                  <img
+                    src="<%= item.image_url %>"
+                    alt="<%= item.name %>"
+                  >
+                <% } %>
+
+                <h3>
+                  <a href="/items/<%= item.id %>">
+                    <%= item.name %>
+                  </a>
+                </h3>
+
+                <p><%= item.brand || "Unknown brand" %></p>
+                <p>SKU: <%= item.sku %></p>
+                <p>$<%= Number(item.price).toFixed(2) %></p>
+              </article>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    <% } %>
+
     <section class="categories-section">
       <h2>Browse Categories</h2>
 

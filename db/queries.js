@@ -106,6 +106,20 @@ async function createItem(
   return rows[0];
 }
 
+async function searchItems(searchTerm) {
+  const { rows } = await pool.query(
+    `SELECT *
+    FROM items
+    WHERE name ILIKE $1
+      OR brand ILIKE $1
+      OR sku ILIKE $1
+    ORDER BY name ASC`,
+    [`%${searchTerm}%`]
+  );
+
+  return rows;
+}
+
 async function updateItem(
   id,
   name,
@@ -183,6 +197,7 @@ module.exports = {
   updateCategory,
   deleteCategory,
   getItemsByCategory,
+  searchItems,
   createItem,
   updateItem,
   deleteItem,
