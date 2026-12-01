@@ -1,3 +1,4 @@
+const { delimiter } = require("ejs");
 const pool = require("./pool");
 
 async function getAllCategories() {
@@ -152,6 +153,17 @@ async function updateItem(
   return rows[0];
 }
 
+async function deleteItem(id) {
+  const { rows } = await pool.query(
+    `DELETE FROM items
+    WHERE id = $1
+    RETURNING *`,
+    [id]
+  );
+
+  return rows[0];
+}
+
 async function getItemById(id) {
   const { rows } = await pool.query(
     `SELECT items.*, categories.name AS category_name
@@ -173,5 +185,6 @@ module.exports = {
   getItemsByCategory,
   createItem,
   updateItem,
+  deleteItem,
   getItemById,
 };

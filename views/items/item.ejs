@@ -47,6 +47,14 @@
           <h2>Specifications</h2>
           <p><%= item.specifications %></p>
         <% } %>
+
+        <form
+          action="/items/<%= item.id %>/delete"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this product? This action cannot be undone.');"
+        >
+          <button type="submit">Delete Product</button>
+        </form>
       </div>
     </section>
   </main>

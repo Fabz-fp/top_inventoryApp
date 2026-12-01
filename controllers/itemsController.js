@@ -316,6 +316,23 @@ async function itemUpdatePost(req, res, next) {
   }
 }
 
+// POST DELETE
+async function itemDeletePost(req, res, next) {
+  try {
+    const itemId = req.params.itemId;
+
+    const deletedItem = await db.deleteItem(itemId);
+
+    if (!deletedItem) {
+      return res.status(404).send("Item not found");
+    }
+
+    res.redirect("/");
+  } catch (error) {
+    next(error);
+  }
+}
+
 // GET
 async function itemGet(req, res, next) {
   try {
@@ -341,5 +358,6 @@ module.exports = {
   itemCreatePost,
   itemUpdateGet,
   itemUpdatePost,
+  itemDeletePost,
   itemGet,
 };
