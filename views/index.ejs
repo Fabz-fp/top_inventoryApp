@@ -55,6 +55,19 @@
           </option>
         </select>
 
+        <label for="stock">Availability:</label>
+        <select id="stock" name="stock">
+          <option value="" <%= !stockStatus ? "selected" : "" %>>
+            All Products
+          </option>
+          <option value="in_stock" <%= stockStatus === "in_stock" ? "selected" : "" %>>
+            In Stock
+          </option>
+          <option value="out_of_stock" <%= stockStatus === "out_of_stock" ? "selected" : "" %>>
+            Out of Stock
+          </option>
+        </select>
+
         <button type="submit">Apply</button>
       </form>
     </section>

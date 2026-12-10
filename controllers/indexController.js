@@ -22,15 +22,23 @@ async function indexGet(req, res, next) {
       ? requestedSort
       : "name_asc";
 
+    const allowedStockStatuses = ["in_stock", "out_of_stock"];
+
+    const requestedStockStatus = req.query.stock;
+    const stockStatus = allowedStockStatuses.includes(requestedStockStatus)
+      ? requestedStockStatus
+      : null;
+
     const categories = await db.getAllCategories();
 
     const items = await db.getFilteredItems(
       searchTerm || null,
       categoryId,
-      sortBy
+      sortBy,
+      stockStatus
     );
 
-    const hasSearched = Boolean(searchTerm || categoryId);
+    const hasSearched = Boolean(searchTerm || categoryId || stockStatus);
 
     res.render("index", {
       title: "SoundBurrow",
@@ -39,6 +47,7 @@ async function indexGet(req, res, next) {
       searchTerm,
       categoryId,
       sortBy,
+      stockStatus,
       hasSearched,
     });
   } catch (error) {

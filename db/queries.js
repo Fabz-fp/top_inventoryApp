@@ -122,7 +122,8 @@ async function searchItems(searchTerm) {
 async function getFilteredItems(
   searchTerm = null,
   categoryId = null,
-  sortBy = "name_asc"
+  sortBy = "name_asc",
+  stockStatus = null
 ) {
   const sortOptions = {
     name_asc: "name ASC",
@@ -146,10 +147,16 @@ async function getFilteredItems(
       $2::integer IS NULL
       OR category_id = $2
     )
+    AND (
+      $3::text IS NULL
+      OR ($3 = 'in_stock' AND stock_quantity > 0)
+      OR ($3 = 'out_of_stock' AND stock_quantity = 0)
+    )
     ORDER BY ${orderBy}`,
     [
       searchTerm ? `%${searchTerm}%` : null,
       categoryId || null,
+      stockStatus,
     ]
   );
 
