@@ -11,8 +11,26 @@
         type="search"
         name="search"
         placeholder="Search instruments, brands, SKU..."
+        value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>"
         aria-label="Search inventory"
       >
+
+      <% if (typeof categoryId !== "undefined" && categoryId) { %>
+        <input
+          type="hidden"
+          name="category"
+          value="<%= categoryId %>"
+        >
+      <% } %>
+
+      <% if (typeof sortBy !== "undefined" && sortBy) { %>
+        <input
+          type="hidden"
+          name="sort"
+          value="<%= sortBy %>"
+        >
+      <% } %>
+
       <button type="submit">Search</button>
     </form>
   </div>

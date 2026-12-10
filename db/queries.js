@@ -1,4 +1,3 @@
-const { delimiter } = require("ejs");
 const pool = require("./pool");
 
 async function getAllCategories() {
@@ -120,6 +119,43 @@ async function searchItems(searchTerm) {
   return rows;
 }
 
+async function getFilteredItems(
+  searchTerm = null,
+  categoryId = null,
+  sortBy = "name_asc"
+) {
+  const sortOptions = {
+    name_asc: "name ASC",
+    name_desc: "name DESC",
+    price_asc: "price ASC",
+    price_desc: "price DESC",
+  };
+
+  const orderBy = sortOptions[sortBy] || sortOptions.name_asc;
+
+  const { rows } = await pool.query(
+    `SELECT *
+    FROM items
+    WHERE (
+      $1::text IS NULL
+      OR name ILIKE $1
+      OR brand ILIKE $1
+      OR sku ILIKE $1
+    )
+    AND (
+      $2::integer IS NULL
+      OR category_id = $2
+    )
+    ORDER BY ${orderBy}`,
+    [
+      searchTerm ? `%${searchTerm}%` : null,
+      categoryId || null,
+    ]
+  );
+
+  return rows;
+}
+
 async function updateItem(
   id,
   name,
@@ -198,6 +234,7 @@ module.exports = {
   deleteCategory,
   getItemsByCategory,
   searchItems,
+  getFilteredItems,
   createItem,
   updateItem,
   deleteItem,

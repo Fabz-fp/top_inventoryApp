@@ -16,12 +16,65 @@
       <p>Explore instruments and equipment to bring your music to life.</p>
     </section>
 
-    <% if (hasSearched) { %>
+    <section class="filter-section">
+      <h2>Filter & Sort Products</h2>
+
+      <form action="/" method="GET" class="filter-form">
+        <input
+          type="hidden"
+          name="search"
+          value="<%= searchTerm %>"
+        >
+
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+          <option value="">All Categories</option>
+          <% categories.forEach((category) => { %>
+            <option
+              value="<%= category.id %>"
+              <%= Number(categoryId) === category.id ? "selected" : "" %>
+            >
+              <%= category.name %>
+            </option>
+          <% }) %>
+        </select>
+
+        <label for="sort">Sort by:</label>
+        <select id="sort" name="sort">
+          <option value="name_asc" <%= sortBy === "name_asc" ? "selected" : "" %>>
+            Name: A–Z
+          </option>
+          <option value="name_desc" <%= sortBy === "name_desc" ? "selected" : "" %>>
+            Name: Z–A
+          </option>
+          <option value="price_asc" <%= sortBy === "price_asc" ? "selected" : "" %>>
+            Price: Low to High
+          </option>
+          <option value="price_desc" <%= sortBy === "price_desc" ? "selected" : "" %>>
+            Price: High to Low
+          </option>
+        </select>
+
+        <button type="submit">Apply</button>
+      </form>
+    </section>
+
+    <% if (items.length > 0 || hasSearched) { %>
       <section class="search-results">
-        <h2>Search Results for "<%= searchTerm %>"</h2>
+        <h2>
+          <% if (searchTerm && categoryId) { %>
+            Search Results
+          <% } else if (searchTerm) { %>
+            Search Results for "<%= searchTerm %>"
+          <% } else if (categoryId) { %>
+            Filtered Products
+          <% } else { %>
+            All Products
+          <% } %>
+        </h2>
 
         <% if (items.length === 0) { %>
-          <p>No products found. Try a different search term.</p>
+          <p>No products found. Try different search or filter options.</p>
         <% } else { %>
           <div class="item-grid">
             <% items.forEach((item) => { %>

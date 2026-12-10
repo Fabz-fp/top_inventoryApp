@@ -3,21 +3,42 @@ const db = require("../db/queries");
 async function indexGet(req, res, next) {
   try {
     const searchTerm = req.query.search?.trim() || "";
+
+    const requestedCategoryId = Number(req.query.category);
+    const categoryId =
+      Number.isInteger(requestedCategoryId) && requestedCategoryId > 0
+        ? requestedCategoryId
+        : null;
+
+    const allowedSortOptions = [
+      "name_asc",
+      "name_desc",
+      "price_asc",
+      "price_desc",
+    ];
+
+    const requestedSort = req.query.sort;
+    const sortBy = allowedSortOptions.includes(requestedSort)
+      ? requestedSort
+      : "name_asc";
+
     const categories = await db.getAllCategories();
 
-    let items = [];
-    let hasSearched = false;
+    const items = await db.getFilteredItems(
+      searchTerm || null,
+      categoryId,
+      sortBy
+    );
 
-    if (searchTerm) {
-      items = await db.searchItems(searchTerm);
-      hasSearched = true;
-    }
+    const hasSearched = Boolean(searchTerm || categoryId);
 
     res.render("index", {
       title: "SoundBurrow",
       categories,
       items,
       searchTerm,
+      categoryId,
+      sortBy,
       hasSearched,
     });
   } catch (error) {
@@ -25,6 +46,4 @@ async function indexGet(req, res, next) {
   }
 }
 
-module.exports = {
-  indexGet,
-};
+module.exports = { indexGet };
