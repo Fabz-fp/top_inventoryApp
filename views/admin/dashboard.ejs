@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <header class="admin-header">
+      <div class="admin-header-content">
+        <a href="/" class="admin-logo">SoundBurrow</a>
+
+        <nav class="admin-nav">
+          <a href="/admin" class="active">Dashboard</a>
+          <a href="/">View Storefront</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="dashboard-heading">
+        <div>
+          <p class="eyebrow">SOUNDBURROW MANAGEMENT</p>
+          <h1>Admin Dashboard</h1>
+          <p class="dashboard-subtitle">
+            Here's what's happening with your inventory.
+          </p>
+        </div>
+
+        <a href="/items/new" class="primary-button">+ Add Product</a>
+      </section>
+
+      <section class="stats-section">
+        <h2>Inventory Overview</h2>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p class="stat-label">Total Products</p>
+            <p class="stat-value"><%= stats.total_products %></p>
+            <span class="stat-description">Products in catalog</span>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Total Categories</p>
+            <p class="stat-value"><%= stats.total_categories %></p>
+            <span class="stat-description">Product categories</span>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-label">Units in Stock</p>
+            <p class="stat-value"><%= stats.total_stock %></p>
+            <span class="stat-description">Available inventory units</span>
+          </article>
+
+          <article class="stat-card warning-card">
+            <p class="stat-label">Low Stock</p>
+            <p class="stat-value"><%= stats.low_stock_products %></p>
+            <span class="stat-description">Products with 1–5 units</span>
+          </article>
+
+          <article class="stat-card danger-card">
+            <p class="stat-label">Out of Stock</p>
+            <p class="stat-value"><%= stats.out_of_stock_products %></p>
+            <span class="stat-description">Products needing restock</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="recent-section">
+        <div class="section-heading">
+          <div>
+            <h2>Recently Added Products</h2>
+            <p>Your latest additions to the inventory.</p>
+          </div>
+
+          <a href="/" class="text-link">View Storefront →</a>
+        </div>
+
+        <% if (recentItems.length === 0) { %>
+          <div class="empty-state">
+            <p>No products have been added yet.</p>
+            <a href="/items/new" class="text-link">Add your first product</a>
+          </div>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Brand</th>
+                  <th>SKU</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <% recentItems.forEach((item) => { %>
+                  <tr>
+                    <td class="product-name"><%= item.name %></td>
+                    <td><%= item.brand || "—" %></td>
+                    <td><%= item.sku %></td>
+                    <td><%= item.category_name %></td>
+                    <td>$<%= Number(item.price).toFixed(2) %></td>
+                    <td>
+                      <span class="stock-badge <%= item.stock_quantity === 0 ? 'stock-out' : item.stock_quantity <= 5 ? 'stock-low' : 'stock-good' %>">
+                        <%= item.stock_quantity %>
+                      </span>
+                    </td>
+                    <td>
+                      <a href="/items/<%= item.id %>" class="table-link">View</a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </section>
+
+      <section class="quick-actions-section">
+        <h2>Quick Actions</h2>
+
+        <div class="quick-actions-grid">
+          <a href="/items/new" class="action-card">
+            <span class="action-icon">+</span>
+            <div>
+              <h3>Add a Product</h3>
+              <p>Add a new instrument or piece of equipment.</p>
+            </div>
+          </a>
+
+          <a href="/" class="action-card">
+            <span class="action-icon">↗</span>
+            <div>
+              <h3>View Storefront</h3>
+              <p>See how your inventory appears to visitors.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <p>SoundBurrow Admin Panel</p>
+    </footer>
+  </body>
+</html>

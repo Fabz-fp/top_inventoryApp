@@ -233,6 +233,51 @@ async function getItemById(id) {
   return rows[0];
 }
 
+async function getDashboardStats() {
+  const { rows } = await pool.query(
+    `SELECT
+      COUNT(*)::integer AS total_products,
+      COUNT(DISTINCT category_id)::integer AS categories_with_products,
+      COALESCE(SUM(stock_quantity), 0)::integer AS total_stock,
+      COUNT(*) FILTER (
+        WHERE stock_quantity > 0 AND stock_quantity <= 5
+      )::integer AS low_stock_products,
+      COUNT(*) FILTER (
+        WHERE stock_quantity = 0
+      )::integer AS out_of_stock_products
+    FROM items`
+  );
+
+  const { rows: categoryRows } = await pool.query(
+    "SELECT COUNT(*)::integer AS total_categories FROM categories"
+  );
+
+  return {
+    ...rows[0],
+    total_categories: categoryRows[0].total_categories,
+  };
+}
+
+async function getRecentItems() {
+  const { rows } = await pool.query(
+    `SELECT
+      items.id,
+      items.name,
+      items.brand,
+      items.sku,
+      items.price,
+      items.stock_quantity,
+      items.created_at,
+      categories.name AS category_name
+    FROM items
+    JOIN categories ON items.category_id = categories.id
+    ORDER BY items.created_at DESC, items.id DESC
+    LIMIT 5`
+  );
+
+  return rows;
+}
+
 module.exports = {
   getAllCategories,
   getCategoryById,
@@ -246,4 +291,6 @@ module.exports = {
   updateItem,
   deleteItem,
   getItemById,
+  getDashboardStats,
+  getRecentItems,
 };
