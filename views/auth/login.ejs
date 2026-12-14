@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+
+<body class="login-page">
+  <main class="login-container">
+    <a href="/" class="login-brand">SoundBurrow</a>
+
+    <section class="login-card">
+      <p class="login-eyebrow">ADMINISTRATION</p>
+
+      <h1>Welcome back.</h1>
+
+      <p class="login-description">
+        Sign in to manage your inventory.
+      </p>
+
+      <% if (error) { %>
+        <div class="login-error" role="alert">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div class="login-field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="login-field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="login-button">
+          Sign In
+        </button>
+      </form>
+
+      <a href="/" class="login-back-link">
+        ← Back to storefront
+      </a>
+    </section>
+
+    <p class="login-footer">
+      SoundBurrow Administration
+    </p>
+  </main>
+</body>
+</html>

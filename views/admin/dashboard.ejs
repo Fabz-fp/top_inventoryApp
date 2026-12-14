@@ -15,6 +15,11 @@
         <nav class="admin-nav">
           <a href="/admin" class="active">Dashboard</a>
           <a href="/">View Storefront</a>
+
+          <form action="/logout" method="POST" class="logout-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button type="submit" class="logout-button">Log Out</button>
+          </form>
         </nav>
       </div>
     </header>

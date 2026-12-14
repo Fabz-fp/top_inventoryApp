@@ -1,16 +1,43 @@
 const { Router } = require("express");
 const itemsController = require("../controllers/itemsController");
+const isAuthenticated = require("../middleware/isAuthenticated");
 
 const itemsRouter = Router();
 
-itemsRouter.get("/new", itemsController.itemCreateGet);
-itemsRouter.post("/new", itemsController.itemCreatePost);
+// CREATE
+itemsRouter.get(
+  "/new",
+  isAuthenticated,
+  itemsController.itemCreateGet
+);
 
-itemsRouter.get("/:itemId/edit", itemsController.itemUpdateGet);
-itemsRouter.post("/:itemId/edit", itemsController.itemUpdatePost);
+itemsRouter.post(
+  "/new",
+  isAuthenticated,
+  itemsController.itemCreatePost
+);
 
-itemsRouter.post("/:itemId/delete", itemsController.itemDeletePost);
+// UPDATE
+itemsRouter.get(
+  "/:itemId/edit",
+  isAuthenticated,
+  itemsController.itemUpdateGet
+);
 
+itemsRouter.post(
+  "/:itemId/edit",
+  isAuthenticated,
+  itemsController.itemUpdatePost
+);
+
+// DELETE
+itemsRouter.post(
+  "/:itemId/delete",
+  isAuthenticated,
+  itemsController.itemDeletePost
+);
+
+// PUBLIC ITEM PAGE
 itemsRouter.get("/:itemId", itemsController.itemGet);
 
 module.exports = itemsRouter;

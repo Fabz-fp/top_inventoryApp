@@ -1,5 +1,6 @@
 const pool = require("./pool");
 
+// CATEGORIES
 async function getAllCategories() {
   const { rows } = await pool.query(
     "SELECT * FROM categories ORDER BY name ASC"
@@ -233,6 +234,17 @@ async function getItemById(id) {
   return rows[0];
 }
 
+// ADMIN
+async function getAdminByUsername(username) {
+  const { rows } = await pool.query(
+    "SELECT id, username, password_hash FROM admins WHERE username = $1",
+    [username]
+  );
+
+  return rows[0];
+}
+
+// DASHBOARD
 async function getDashboardStats() {
   const { rows } = await pool.query(
     `SELECT
@@ -291,6 +303,7 @@ module.exports = {
   updateItem,
   deleteItem,
   getItemById,
+  getAdminByUsername,
   getDashboardStats,
   getRecentItems,
 };
