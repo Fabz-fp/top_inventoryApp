@@ -243,17 +243,29 @@ async function getItemById(id) {
   return rows[0];
 }
 
-async function getAllItems() {
+async function getAllItems(limit = 6, offset = 0) {
   const { rows } = await pool.query(
     `SELECT
       items.*,
       categories.name AS category_name
     FROM items
     JOIN categories ON items.category_id = categories.id
-    ORDER BY items.name ASC`
+    ORDER BY items.name ASC
+    LIMIT $1
+    OFFSET $2`,
+    [limit, offset]
   );
 
   return rows;
+}
+
+// GET TOTAL NUMBER OF ITEMS
+async function getItemsCount() {
+  const { rows } = await pool.query(
+    "SELECT COUNT(*) FROM items"
+  );
+
+  return Number(rows[0].count);
 }
 
 // ADMIN
@@ -326,6 +338,7 @@ module.exports = {
   deleteItem,
   getItemById,
   getAllItems,
+  getItemsCount,
   getAdminByUsername,
   getDashboardStats,
   getRecentItems,

@@ -356,11 +356,26 @@ async function itemGet(req, res, next) {
 // GET ALL PRODUCTS
 async function itemsGet(req, res, next) {
   try {
-    const products = await db.getAllItems();
+    const itemsPerPage = 6;
+    const requestedPage = Number.parseInt(req.query.page, 10);
+
+    const totalItems = await db.getItemsCount();
+    const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+
+    const currentPage = Math.min(
+      Math.max(1, requestedPage || 1),
+      totalPages
+    );
+
+    const offset = (currentPage - 1) * itemsPerPage;
+
+    const products = await db.getAllItems(itemsPerPage, offset);
 
     res.render("items/index", {
       title: "Browse Products | SoundBurrow",
       products,
+      currentPage,
+      totalPages,
     });
   } catch (error) {
     next(error);

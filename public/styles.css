@@ -1,8 +1,27 @@
 /* GENERAL STYLES */
 :root {
+  /* TYPOGRAPHY */
   font-family: Arial, Helvetica, sans-serif;
-  color: #252525;
-  background-color: #f7f5f0;
+  --color-text: #252525;
+  --color-muted: #555555;
+
+  /* BRAND COLORS */
+  --color-primary: #b75f30;
+  --color-primary-hover: #c46b38;
+  --color-primary-light: #e99a60;
+
+  /* BACKGROUNDS */
+  --color-background: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-header: #252525;
+  --color-hero: #e9e2d5;
+
+  /* BORDERS AND EFFECTS */
+  --color-border: #e5e0d7;
+  --color-shadow: rgb(0 0 0 / 10%);
+
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 * {
@@ -22,7 +41,7 @@ a {
 }
 
 a:hover {
-  color: #c46b38;
+  color: var(--color-primary-hover);
 }
 
 .container {
@@ -32,8 +51,8 @@ a:hover {
 
 /* HEADER */
 .site-header {
-  background-color: #252525;
-  color: #ffffff;
+  background-color: var(--color-header);
+  color: var(--color-surface);
   padding: 1.25rem 0;
 }
 
@@ -46,7 +65,7 @@ a:hover {
 .logo {
   font-size: 1.6rem;
   font-weight: bold;
-  color: #e99a60;
+  color: var(--color-primary-light);
 }
 
 .main-nav {
@@ -55,7 +74,7 @@ a:hover {
 }
 
 .main-nav a {
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 /* MAIN CONTENT */
@@ -68,7 +87,7 @@ main {
 .hero {
   text-align: center;
   padding: 4rem 1rem;
-  background-color: #e9e2d5;
+  background-color: var(--color-hero);
   border-radius: 12px;
   margin-bottom: 3rem;
 }
@@ -80,7 +99,7 @@ main {
 
 .hero p {
   font-size: 1.1rem;
-  color: #555555;
+  color: var(--color-muted);
 }
 
 /* CATEGORY GRID */
@@ -98,21 +117,21 @@ main {
 
 .category-card,
 .item-card {
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   padding: 1.5rem;
   border-radius: 10px;
-  border: 1px solid #e5e0d7;
+  border: 1px solid var(--color-border);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .category-card:hover,
 .item-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 5px 15px rgb(0 0 0 / 10%);
+  box-shadow: 0 5px 15px var(--color-shadow);
 }
 
 .category-card h3 {
-  color: #b75f30;
+  color: var(--color-primary);
 }
 
 /* PRODUCT CARDS */
@@ -128,7 +147,7 @@ main {
 }
 
 .item-card p {
-  color: #555555;
+  color: var(--color-muted);
 }
 
 .item-card p:last-child {
@@ -151,20 +170,20 @@ main {
   width: 100%;
   max-height: 450px;
   object-fit: contain;
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   border-radius: 10px;
 }
 
 .product-price {
   font-size: 1.8rem;
   font-weight: bold;
-  color: #b75f30;
+  color: var(--color-primary);
 }
 
 /* FOOTER */
 .site-footer {
-  background-color: #252525;
-  color: #ffffff;
+  background-color: var(--color-header);
+  color: var(--color-surface);
   text-align: center;
   padding: 1.5rem 0;
 }
@@ -184,4 +203,27 @@ main {
     flex-direction: column;
     gap: 1rem;
   }
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.pagination a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pagination a:hover {
+  text-decoration: underline;
+}
+
+.pagination span {
+  font-weight: 500;
 }

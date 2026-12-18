@@ -42,6 +42,26 @@
         <% }) %>
       <% } %>
     </section>
+
+    <% if (totalPages > 1) { %>
+      <nav class="pagination" aria-label="Product pages">
+        <% if (currentPage > 1) { %>
+          <a href="/items?page=<%= currentPage - 1 %>">
+            &larr; Previous
+          </a>
+        <% } %>
+
+        <span>
+          Page <%= currentPage %> of <%= totalPages %>
+        </span>
+
+        <% if (currentPage < totalPages) { %>
+          <a href="/items?page=<%= currentPage + 1 %>">
+            Next &rarr;
+          </a>
+        <% } %>
+      </nav>
+    <% } %>
   </main>
 
   <%- include("../partials/footer") %>
