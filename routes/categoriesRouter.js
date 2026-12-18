@@ -37,6 +37,9 @@ categoriesRouter.post(
   categoriesController.categoryDeletePost
 );
 
+// PUBLIC CATEGORIES PAGE
+categoriesRouter.get("/", categoriesController.categoriesGet);
+
 // PUBLIC CATEGORY PAGE
 categoriesRouter.get("/:categoryId", categoriesController.categoryGet);
 

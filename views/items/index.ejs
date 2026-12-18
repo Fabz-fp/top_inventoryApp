@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <%- include("../partials/header") %>
+
+  <main class="container">
+    <section class="page-heading">
+      <h1>Browse Products</h1>
+      <p>Explore our complete collection of instruments and audio equipment.</p>
+    </section>
+
+    <section class="item-grid">
+      <% if (products.length === 0) { %>
+        <p>No products are currently available.</p>
+      <% } else { %>
+        <% products.forEach((product) => { %>
+          <a href="/items/<%= product.id %>" class="item-card">
+            <% if (product.image_url) { %>
+              <img
+                src="<%= product.image_url %>"
+                alt="<%= product.name %>"
+              />
+            <% } %>
+
+            <div class="item-card-content">
+              <h2><%= product.name %></h2>
+              <p><%= product.brand %></p>
+              <p><%= product.category_name %></p>
+              <p>SKU: <%= product.sku %></p>
+              <p class="item-price">
+                $<%= Number(product.price).toFixed(2) %>
+              </p>
+            </div>
+          </a>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -166,6 +166,20 @@ async function categoryGet(req, res, next) {
   }
 }
 
+// GET ALL CATEGORIES
+async function categoriesGet(req, res, next) {
+  try {
+    const categories = await db.getAllCategories();
+
+    res.render("categories/index", {
+      title: "Browse Categories | SoundBurrow",
+      categories,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   categoryCreateGet,
   categoryCreatePost,
@@ -173,4 +187,5 @@ module.exports = {
   categoryUpdatePost,
   categoryDeletePost,
   categoryGet,
+  categoriesGet,
 };

@@ -353,6 +353,20 @@ async function itemGet(req, res, next) {
   }
 }
 
+// GET ALL PRODUCTS
+async function itemsGet(req, res, next) {
+  try {
+    const products = await db.getAllItems();
+
+    res.render("items/index", {
+      title: "Browse Products | SoundBurrow",
+      products,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   itemCreateGet,
   itemCreatePost,
@@ -360,4 +374,5 @@ module.exports = {
   itemUpdatePost,
   itemDeletePost,
   itemGet,
+  itemsGet,
 };

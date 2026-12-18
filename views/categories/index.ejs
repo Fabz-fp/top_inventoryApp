@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <%- include("../partials/header") %>
+
+  <main class="container">
+    <section class="page-heading">
+      <h1>Browse Categories</h1>
+      <p>Explore our collection by instrument and equipment type.</p>
+    </section>
+
+    <section class="category-grid">
+      <% if (categories.length === 0) { %>
+        <p>No categories are currently available.</p>
+      <% } else { %>
+        <% categories.forEach((category) => { %>
+          <a
+            href="/categories/<%= category.id %>"
+            class="category-card"
+          >
+            <h2><%= category.name %></h2>
+            <p>
+              <%= category.description || "Explore this category." %>
+            </p>
+          </a>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -37,6 +37,9 @@ itemsRouter.post(
   itemsController.itemDeletePost
 );
 
+// PUBLIC ITEMS PAGE
+itemsRouter.get("/", itemsController.itemsGet);
+
 // PUBLIC ITEM PAGE
 itemsRouter.get("/:itemId", itemsController.itemGet);
 
