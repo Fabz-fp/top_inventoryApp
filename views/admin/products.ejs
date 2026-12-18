@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <a href="/" class="admin-logo">SoundBurrow</a>
+
+      <nav class="admin-nav">
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/categories">Categories</a>
+        <a href="/admin/products" class="active">Products</a>
+        <a href="/">View Storefront</a>
+
+        <form action="/logout" method="POST" class="logout-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="logout-button">Log Out</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">SOUNDBURROW MANAGEMENT</p>
+        <h1>Manage Products</h1>
+        <p class="dashboard-subtitle">
+          View, create, edit, and delete your inventory products.
+        </p>
+      </div>
+
+      <a href="/items/new" class="primary-button">+ Add Product</a>
+    </section>
+
+    <section class="recent-section">
+      <div class="section-heading">
+        <div>
+          <h2>All Products</h2>
+          <p><%= products.length %> matching products.</p>
+        </div>
+      </div>
+
+      <form action="/admin/products" method="GET" class="admin-product-filters">
+        <div class="admin-filter-field">
+          <label for="product-search">Search products</label>
+          <input
+            type="search"
+            id="product-search"
+            name="search"
+            placeholder="Name, brand, or SKU..."
+            value="<%= searchTerm %>"
+          />
+        </div>
+
+        <div class="admin-filter-field">
+          <label for="product-category">Category</label>
+          <select id="product-category" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach((category) => { %>
+              <option
+                value="<%= category.id %>"
+                <%= categoryId === category.id ? "selected" : "" %>
+              >
+                <%= category.name %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="admin-filter-field">
+          <label for="product-stock">Stock status</label>
+          <select id="product-stock" name="stock">
+            <option value="">All stock statuses</option>
+            <option
+              value="in_stock"
+              <%= stockStatus === "in_stock" ? "selected" : "" %>
+            >
+              In stock
+            </option>
+            <option
+              value="out_of_stock"
+              <%= stockStatus === "out_of_stock" ? "selected" : "" %>
+            >
+              Out of stock
+            </option>
+          </select>
+        </div>
+
+        <div class="admin-filter-field">
+          <label for="product-sort">Sort by</label>
+          <select id="product-sort" name="sort">
+            <option value="name_asc" <%= sortBy === "name_asc" ? "selected" : "" %>>
+              Name: A–Z
+            </option>
+            <option value="name_desc" <%= sortBy === "name_desc" ? "selected" : "" %>>
+              Name: Z–A
+            </option>
+            <option value="price_asc" <%= sortBy === "price_asc" ? "selected" : "" %>>
+              Price: Low to high
+            </option>
+            <option value="price_desc" <%= sortBy === "price_desc" ? "selected" : "" %>>
+              Price: High to low
+            </option>
+          </select>
+        </div>
+
+        <div class="admin-filter-actions">
+          <button type="submit" class="primary-button">Apply Filters</button>
+          <% if (hasFilters || sortBy !== "name_asc") { %>
+            <a href="/admin/products" class="table-link">Clear Filters</a>
+          <% } %>
+        </div>
+      </form>
+
+      <% if (products.length === 0) { %>
+        <div class="empty-state">
+          <p>No products match your search or filters.</p>
+          <a href="/admin/products" class="text-link">
+            Clear filters and view all products
+          </a>
+        </div>
+      <% } else { %>
+        <div class="table-wrapper">
+          <table class="recent-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% products.forEach((product) => { %>
+                <tr>
+                  <td class="product-name"><%= product.name %></td>
+                  <td><%= product.brand || "—" %></td>
+                  <td><%= product.sku %></td>
+                  <td><%= product.category_name %></td>
+                  <td>$<%= Number(product.price).toFixed(2) %></td>
+                  <td>
+                    <span class="stock-badge <%= product.stock_quantity === 0 ? 'stock-out' : product.stock_quantity <= 5 ? 'stock-low' : 'stock-good' %>">
+                      <%= product.stock_quantity %>
+                    </span>
+                  </td>
+                  <td>
+                    <a href="/items/<%= product.id %>" class="table-link">View</a>
+                    <a href="/items/<%= product.id %>/edit" class="table-link">Edit</a>
+
+                    <form
+                      action="/items/<%= product.id %>/delete"
+                      method="POST"
+                      class="inline-form"
+                      onsubmit="return confirm('Are you sure you want to delete this product?')"
+                    >
+                      <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>"
+                      />
+                      <button type="submit" class="table-link danger-link">
+                        Delete
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>SoundBurrow Admin Panel</p>
+  </footer>
+</body>
+</html>

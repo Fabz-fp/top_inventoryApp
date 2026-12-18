@@ -521,3 +521,80 @@ body.admin-body {
 .logout-button:hover {
   background: rgba(255, 255, 255, 0.12);
 }
+
+/* SEARCH */
+.admin-search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-search-form input {
+  min-width: 240px;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.admin-search-form input:focus {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+.admin-search-form .primary-button {
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .admin-search-form {
+    width: 100%;
+  }
+
+  .admin-search-form input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.admin-product-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.admin-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-filter-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-filter-field input,
+.admin-filter-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+
+.admin-filter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

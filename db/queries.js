@@ -1,9 +1,15 @@
 const pool = require("./pool");
 
 // CATEGORIES
-async function getAllCategories() {
+async function getAllCategories(search = "") {
   const { rows } = await pool.query(
-    "SELECT * FROM categories ORDER BY name ASC"
+    `SELECT *
+    FROM categories
+    WHERE
+      name ILIKE $1
+      OR description ILIKE $1
+    ORDER BY name ASC`,
+    [`%${search}%`]
   );
 
   return rows;
@@ -127,31 +133,34 @@ async function getFilteredItems(
   stockStatus = null
 ) {
   const sortOptions = {
-    name_asc: "name ASC",
-    name_desc: "name DESC",
-    price_asc: "price ASC",
-    price_desc: "price DESC",
+    name_asc: "items.name ASC",
+    name_desc: "items.name DESC",
+    price_asc: "items.price ASC",
+    price_desc: "items.price DESC",
   };
 
   const orderBy = sortOptions[sortBy] || sortOptions.name_asc;
 
   const { rows } = await pool.query(
-    `SELECT *
+    `SELECT
+      items.*,
+      categories.name AS category_name
     FROM items
+    JOIN categories ON items.category_id = categories.id
     WHERE (
       $1::text IS NULL
-      OR name ILIKE $1
-      OR brand ILIKE $1
-      OR sku ILIKE $1
+      OR items.name ILIKE $1
+      OR items.brand ILIKE $1
+      OR items.sku ILIKE $1
     )
     AND (
       $2::integer IS NULL
-      OR category_id = $2
+      OR items.category_id = $2
     )
     AND (
       $3::text IS NULL
-      OR ($3 = 'in_stock' AND stock_quantity > 0)
-      OR ($3 = 'out_of_stock' AND stock_quantity = 0)
+      OR ($3 = 'in_stock' AND items.stock_quantity > 0)
+      OR ($3 = 'out_of_stock' AND items.stock_quantity = 0)
     )
     ORDER BY ${orderBy}`,
     [
@@ -234,6 +243,19 @@ async function getItemById(id) {
   return rows[0];
 }
 
+async function getAllItems() {
+  const { rows } = await pool.query(
+    `SELECT
+      items.*,
+      categories.name AS category_name
+    FROM items
+    JOIN categories ON items.category_id = categories.id
+    ORDER BY items.name ASC`
+  );
+
+  return rows;
+}
+
 // ADMIN
 async function getAdminByUsername(username) {
   const { rows } = await pool.query(
@@ -303,6 +325,7 @@ module.exports = {
   updateItem,
   deleteItem,
   getItemById,
+  getAllItems,
   getAdminByUsername,
   getDashboardStats,
   getRecentItems,

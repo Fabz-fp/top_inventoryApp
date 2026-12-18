@@ -115,7 +115,7 @@ async function itemCreatePost(req, res, next) {
       Number(categoryId)
     );
 
-    res.redirect("/");
+    res.redirect("/admin/products");
   } catch (error) {
     if (error.code === "23505" || error.code === "23503") {
       const categories = await db.getAllCategories();
@@ -279,7 +279,7 @@ async function itemUpdatePost(req, res, next) {
       return res.status(404).send("Item not found");
     }
 
-    res.redirect(`/items/${itemId}`);
+    res.redirect("/admin/products");
   } catch (error) {
     if (error.code === "23505" || error.code === "23503") {
       try {
@@ -327,7 +327,7 @@ async function itemDeletePost(req, res, next) {
       return res.status(404).send("Item not found");
     }
 
-    res.redirect("/");
+    res.redirect("/admin/products");
   } catch (error) {
     next(error);
   }

@@ -62,7 +62,7 @@ async function categoryUpdatePost(req, res, next) {
       return res.status(404).send("Category not found");
     }
 
-    res.redirect(`/categories/${categoryId}`);
+    res.redirect("/admin/categories");
   } catch (error) {
     if (error.code === "23505") {
       return res.status(400).render("categories/edit", {
@@ -87,7 +87,7 @@ async function categoryDeletePost(req, res, next) {
       return res.status(404).send("Category not found");
     }
 
-    res.redirect("/");
+    res.redirect("/admin/categories");
   } catch (error) {
     if (error.code === "23503") {
       return res.status(400).send(
@@ -125,7 +125,7 @@ async function categoryCreatePost(req, res, next) {
   try {
     await db.createCategory(name, description);
 
-    res.redirect("/");
+    res.redirect("/admin/categories");
   } catch (error) {
     if (error.code === "23505") {
       return res.status(400).render("categories/new", {
@@ -142,7 +142,11 @@ async function categoryCreatePost(req, res, next) {
 // GET
 async function categoryGet(req, res, next) {
   try {
-    const categoryId = req.params.categoryId;
+    const categoryId = Number(req.params.categoryId);
+
+    if (!Number.isInteger(categoryId) || categoryId < 1) {
+      return res.status(404).send("Page not found");
+    }
 
     const category = await db.getCategoryById(categoryId);
 

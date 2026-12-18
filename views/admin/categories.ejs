@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <a href="/" class="admin-logo">SoundBurrow</a>
+
+      <nav class="admin-nav">
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/categories" class="active">Categories</a>
+        <a href="/admin/products">Products</a>
+        <a href="/">View Storefront</a>
+
+        <form action="/logout" method="POST" class="logout-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="logout-button">Log Out</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">SOUNDBURROW MANAGEMENT</p>
+        <h1>Manage Categories</h1>
+        <p class="dashboard-subtitle">
+          View, create, edit, and delete your inventory categories.
+        </p>
+      </div>
+
+      <a href="/categories/new" class="primary-button">+ Add Category</a>
+    </section>
+
+    <section class="recent-section">
+      <div class="section-heading">
+        <div>
+          <h2>All Categories</h2>
+          <p><%= categories.length %> matching categories.</p>
+        </div>
+
+        <form action="/admin/categories" method="GET" class="admin-search-form">
+          <input
+            type="search"
+            name="search"
+            placeholder="Search categories..."
+            value="<%= search %>"
+          />
+          <button type="submit" class="primary-button">Search</button>
+
+          <% if (search) { %>
+            <a href="/admin/categories" class="table-link">Clear</a>
+          <% } %>
+        </form>
+      </div>
+
+      <% if (categories.length === 0) { %>
+        <div class="empty-state">
+          <p>No categories have been created yet.</p>
+          <a href="/categories/new" class="text-link">
+            Create your first category
+          </a>
+        </div>
+      <% } else { %>
+        <div class="table-wrapper">
+          <table class="recent-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <% categories.forEach((category) => { %>
+                <tr>
+                  <td class="product-name"><%= category.name %></td>
+                  <td><%= category.description || "—" %></td>
+                  <td>
+                    <a
+                      href="/categories/<%= category.id %>"
+                      class="table-link"
+                    >View</a>
+
+                    <a
+                      href="/categories/<%= category.id %>/edit"
+                      class="table-link"
+                    >Edit</a>
+
+                    <form
+                      action="/categories/<%= category.id %>/delete"
+                      method="POST"
+                      class="inline-form"
+                      onsubmit="return confirm('Are you sure you want to delete this category?')"
+                    >
+                      <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>"
+                      />
+                      <button type="submit" class="table-link danger-link">
+                        Delete
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>SoundBurrow Admin Panel</p>
+  </footer>
+</body>
+</html>
