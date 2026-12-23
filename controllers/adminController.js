@@ -32,6 +32,8 @@ async function categoriesGet(req, res, next) {
 
 async function productsGet(req, res, next) {
   try {
+    const itemsPerPage = 10;
+
     const searchTerm = req.query.search?.trim() || "";
 
     const requestedCategoryId = Number(req.query.category);
@@ -59,13 +61,36 @@ async function productsGet(req, res, next) {
       ? requestedStockStatus
       : null;
 
+    // PAGINATION
+    const requestedPage = Number.parseInt(req.query.page, 10);
+
+    const totalItems = await db.getFilteredItemsCount(
+      searchTerm || null,
+      categoryId,
+      stockStatus
+    );
+
+    const totalPages = Math.max(
+      1,
+      Math.ceil(totalItems / itemsPerPage)
+    );
+
+    const currentPage = Math.min(
+      Math.max(1, requestedPage || 1),
+      totalPages
+    );
+
+    const offset = (currentPage - 1) * itemsPerPage;
+
     const categories = await db.getAllCategories();
 
     const products = await db.getFilteredItems(
       searchTerm || null,
       categoryId,
       sortBy,
-      stockStatus
+      stockStatus,
+      itemsPerPage,
+      offset
     );
 
     const hasFilters = Boolean(searchTerm || categoryId || stockStatus);
@@ -79,6 +104,9 @@ async function productsGet(req, res, next) {
       sortBy,
       stockStatus,
       hasFilters,
+      currentPage,
+      totalPages,
+      totalItems,
     });
   } catch (error) {
     next(error);

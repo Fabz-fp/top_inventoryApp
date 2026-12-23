@@ -130,7 +130,9 @@ async function getFilteredItems(
   searchTerm = null,
   categoryId = null,
   sortBy = "name_asc",
-  stockStatus = null
+  stockStatus = null,
+  limit = 10,
+  offset = 0
 ) {
   const sortOptions = {
     name_asc: "items.name ASC",
@@ -162,7 +164,45 @@ async function getFilteredItems(
       OR ($3 = 'in_stock' AND items.stock_quantity > 0)
       OR ($3 = 'out_of_stock' AND items.stock_quantity = 0)
     )
-    ORDER BY ${orderBy}`,
+    ORDER BY ${orderBy}
+    LIMIT $4
+    OFFSET $5`,
+    [
+      searchTerm ? `%${searchTerm}%` : null,
+      categoryId || null,
+      stockStatus,
+      limit,
+      offset,
+    ]
+  );
+
+  return rows;
+}
+
+// GET COUNT OF FILTERED ITEMS
+async function getFilteredItemsCount(
+  searchTerm = null,
+  categoryId = null,
+  stockStatus = null
+) {
+  const { rows } = await pool.query(
+    `SELECT COUNT(*)
+    FROM items
+    WHERE (
+      $1::text IS NULL
+      OR items.name ILIKE $1
+      OR items.brand ILIKE $1
+      OR items.sku ILIKE $1
+    )
+    AND (
+      $2::integer IS NULL
+      OR items.category_id = $2
+    )
+    AND (
+      $3::text IS NULL
+      OR ($3 = 'in_stock' AND items.stock_quantity > 0)
+      OR ($3 = 'out_of_stock' AND items.stock_quantity = 0)
+    )`,
     [
       searchTerm ? `%${searchTerm}%` : null,
       categoryId || null,
@@ -170,7 +210,7 @@ async function getFilteredItems(
     ]
   );
 
-  return rows;
+  return Number(rows[0].count);
 }
 
 async function updateItem(
@@ -333,6 +373,7 @@ module.exports = {
   getItemsByCategory,
   searchItems,
   getFilteredItems,
+  getFilteredItemsCount,
   createItem,
   updateItem,
   deleteItem,

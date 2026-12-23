@@ -43,7 +43,7 @@
       <div class="section-heading">
         <div>
           <h2>All Products</h2>
-          <p><%= products.length %> matching products.</p>
+          <p><%= totalItems %> matching products.</p>
         </div>
       </div>
 
@@ -179,6 +179,28 @@
             </tbody>
           </table>
         </div>
+
+        <% if (totalPages > 1) { %>
+          <nav class="pagination" aria-label="Product pages">
+            <% if (currentPage > 1) { %>
+              <a
+                href="/admin/products?page=<%= currentPage - 1 %>&search=<%= encodeURIComponent(searchTerm) %>&category=<%= categoryId || '' %>&stock=<%= stockStatus || '' %>&sort=<%= encodeURIComponent(sortBy) %>"
+              >
+                &larr; Previous
+              </a>
+            <% } %>
+
+            <span>Page <%= currentPage %> of <%= totalPages %></span>
+
+            <% if (currentPage < totalPages) { %>
+              <a
+                href="/admin/products?page=<%= currentPage + 1 %>&search=<%= encodeURIComponent(searchTerm) %>&category=<%= categoryId || '' %>&stock=<%= stockStatus || '' %>&sort=<%= encodeURIComponent(sortBy) %>"
+              >
+                Next &rarr;
+              </a>
+            <% } %>
+          </nav>
+        <% } %>
       <% } %>
     </section>
   </main>
